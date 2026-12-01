@@ -86,3 +86,11 @@ Créer une application de gestion musicale permettant de :
 ## Conclusion
 
 Ce prototype a permis de valider l'organisation base de données + back-end + front-end pour une application de gestion musicale. Il sert de base solide pour une version plus avancée avec authentification, gestion complète des artistes, upload de fichiers audio et interface admin plus complète.
+
+## Tests
+
+Run the PHP test suite from the project root with:
+
+`php tests/run.php`
+
+The tests cover reading an empty genre database, adding genres, JSON persistence, sequential IDs, and names with accents. They use a temporary database file and do not change the sample data.

@@ -1,14 +1,14 @@
 <?php
 
-require_once __DIR__ . '/../Genre.php';
+require_once __DIR__ . '/../models/Genre.php';
 
 class GenreDAO
 {
     private $path;
 
-    public function __construct()
+    public function __construct($path = null)
     {
-        $this->path = __DIR__ . '/../database/database.json';
+        $this->path = $path ?? __DIR__ . '/../database/database.json';
     }
 
     public function getAll()

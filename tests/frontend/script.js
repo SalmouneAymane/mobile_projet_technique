@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const API_URL = "http://localhost:8000/backend/apis/api.php";
+    const API_URL = "http://localhost:8000/backend/api/api.php";
     const btn_show_form = document.getElementById("btn-show-form");
     const section_form = document.getElementById("section-form");
     const form_categorie = document.getElementById ("form-categorie");
@@ -37,22 +37,20 @@ document.addEventListener("DOMContentLoaded", () => {
             headers : {"Content-Type": "application/json",},
             body : JSON.stringify(data)
         })
-        .then(response=> response.json())
-        .then(result=>{
-            if (result.message) {
-                toast(result.message,"error");
-            } else {
-                toast("added","success");
-                section_form.classList.add("hidden");
-                section_form.classList.remove('block');
-                form_categorie.reset();
-                getData();
-            }
+        .then(response=> response.text())
+        .then(tt=>{
+            console.log(tt);
+            toast("added","success");
+            section_form.classList.add("hidden");
+            section_form.classList.remove('block');
+            form_categorie.reset();
+            // toast("enrigistre","success");
+
         })
         .catch(error =>{
-            toast("fail","error");
-        });
-        getData();
+            toast(error,"error")
+        }
+        );
     }
 
     btn_show_form.addEventListener ("click",()=>{
@@ -67,6 +65,11 @@ document.addEventListener("DOMContentLoaded", () => {
         event.preventDefault();
         const name = cat_name.value.trim();
         pushData(name);
+        getData();
+        section_form.classList.remove("hidden");
+        section_form.classList.add('block');
+        form_categorie.reset();
+        
     });
 function toast (message , type = "success") {
     const container = document.getElementById("toast-container");
